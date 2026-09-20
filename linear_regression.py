@@ -47,12 +47,17 @@ class LinearRegression:
         for row in X:
             row.insert(0, 1)
         for _ in range(self.epochs):
+            # Predicting the values with the new parameters.
             predictions = self.theta_predictions(X)
+            # Finding the errors across each row of observaltion on the new predicted values.
             predict_errors = self.predictions_errors(theta_predictions=predictions, Y=Y)
+            # Appending average error to the loss_history to make sure that we are improving.
             loss_history.append(sum([err[0] ** 2 for err in predict_errors]) / (2 * m))
+            # Each weight update required for next improvement cycle.
             updates = [0.0] * (n + 1)
 
             for param_index in range(n + 1):
+                # finding the tweak required in one weight across the same column considering the different rows.
                 updates[param_index] = self.compute_theta_diff(
                     param_index=param_index,
                     predictions_errors=predict_errors,
